@@ -20,6 +20,15 @@
 # production
 /build
 
+#vscode
+.vscode/
+
+#prettier
+.prettier*
+
+#AGENTS.md
+AGENTS.md
+
 # misc
 .DS_Store
 *.pem
@@ -39,3 +48,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+

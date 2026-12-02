@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 予約管理アプリ
 
-## Getting Started
+## 1. アプリ概要
+美容室の予約管理を支援するアプリ。  
+ただし、実際の店舗での運用を想定した完成品ではなく、学習・ポートフォリオ用の試作品である。
 
-First, run the development server:
+## 2. 主な機能
+- 予約の追加・編集・削除
+- 入力バリデーション
+- 予約ステータス変更
+- 予約データの日付・ステータスによる絞り込み
+- データ保存(localStorage)
 
-```bash
+## 3. 使用技術
+- Next.js
+- React
+- TypeScript
+- Vitest
+- React Testing Library
+- localStorage
+
+## 4. 環境構築手順
+### 動作環境
+- Node.js 22.12以上
+- npm
+
+### 依存パッケージのインストール
+```
+npm ci
+```
+### 開発サーバの起動
+```
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+ブラウザで http://localhost:3000 にアクセスしてください。
+
+### 本番モードでの動作確認
+```
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 5. テスト方法
+- 自動テストの実行
+```
+npm run test:run
+```
+- ビルドの実行
+```
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 6. 技術的な工夫
+### (1) State管理とコンポーネント設計
+- 予約データのStateは ReservationManager で一元管理
+- 子コンポーネントにはPropでデータと操作関数を渡す設計
+- 変更項目のフォームは入力途中の値のみをState管理する
+  - 二重管理によるデータの不整合を防ぐ
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### (2) データの永続化と保護
+- localStorageの使用
+  - 予約データを保存・復元する仕組みを実装
+- 読み込んだデータを型ガードで検証
+  - Stateへの不正データ反映を防止する
+- 保存データの読み込み状態を loading | success | failed で管理
+  - 読み込み失敗時に自動保存を停止して既存データの意図しない上書きを防止
 
-## Learn More
+### (3) 入力バリデーション共通化
+- 新規登録と編集で共通のバリデーション関数を使用
+  - 入力条件やエラーメッセージの一貫性をもたせる
+- 日付と時間のバリデーション
+  - 日付は実在する年月日とうるう年を考慮
+  - 時間は時・分の範囲を検証する仕組みを実装
+- aria-invalid・aria-describedby を使用
+  - 入力エラーを支援技術に伝達できる
 
-To learn more about Next.js, take a look at the following resources:
+### (4) 自動テストの導入
+- VitestとReact Testing Libraryを導入
+  - バリデーションの単体テストと予約の追加・編集・削除の操作テストを実装
+- test.each() の使用
+  - 複数の日時パターンを効率的に検証可能とした
+- 機能変更時に既存機能の回帰テストが実行可能
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 7. 制約事項・今後の改善
+このアプリは現在、localStorageを使用しており、以下の制約があります。
+- データは利用しているブラウザ内に保存される
+- 異なる端末間で予約を共有できない
+- ユーザー認証機能はない
+- バックエンドやデータベースは使用していない
