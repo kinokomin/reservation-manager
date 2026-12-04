@@ -5,8 +5,14 @@
 ただし、実際の店舗での運用を想定した完成品ではなく、学習・ポートフォリオ用の試作品である。
 
 ## デモサイト
-https://reservation-manager-chi.vercel.app/
+https://reservation-manager-chi.vercel.app/  
 ※ 学習・ポートフォリオ用のデモアプリです。
+
+## スクリーンショット
+### PC版
+![PC版の画面](docs/screenshots/desktop.png)
+### スマートフォン版
+![スマートフォン版の画面](docs/screenshots/mobile.png)
 
 ## 主な機能
 - 予約の追加・編集・削除
@@ -57,7 +63,7 @@ npm run build
 ## 技術的な工夫
 ### (1) State管理とコンポーネント設計
 - 予約データのStateは ReservationManager で一元管理
-- 子コンポーネントにはPropでデータと操作関数を渡す設計
+- 子コンポーネントにはPropsでデータと操作関数を渡す設計
 - 変更項目のフォームは入力途中の値のみをState管理する
   - 二重管理によるデータの不整合を防ぐ
 
