@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
-import userEvent, {type UserEvent } from "@testing-library/user-event";
+import userEvent, { type UserEvent } from "@testing-library/user-event";
 
 import ReservationManager from "./ReservationManager";
 
@@ -8,11 +8,11 @@ beforeEach(() => {
   localStorage.clear();
 });
 
-async function createTestReservation(user: UserEvent){
+async function createTestReservation(user: UserEvent) {
   render(<ReservationManager />);
 
   const nameInput = screen.getByRole("textbox", {
-    name: "氏名:"
+    name: "氏名:",
   });
   await user.type(nameInput, "テスト太郎");
 
@@ -25,19 +25,21 @@ async function createTestReservation(user: UserEvent){
   const serviceInput = screen.getByLabelText("サービス:");
   await user.selectOptions(serviceInput, "カット");
 
-  await user.click((screen.getByRole("button", {
-    name: "登録"
-  })));
+  await user.click(
+    screen.getByRole("button", {
+      name: "登録",
+    }),
+  );
 }
 describe("予約管理機能", () => {
   test("予約を追加できる", async () => {
     const user = userEvent.setup();
-    
+
     await createTestReservation(user);
 
     expect(screen.getByText("テスト太郎")).toBeInTheDocument();
   });
-  
+
   test("予約を編集できる", async () => {
     const user = userEvent.setup();
 
@@ -49,7 +51,7 @@ describe("予約管理機能", () => {
     });
     await user.click(editButton);
 
-    const updateButton = screen.getByRole("button",{
+    const updateButton = screen.getByRole("button", {
       name: "変更",
     });
     const editForm = updateButton.closest("form");
@@ -61,13 +63,9 @@ describe("予約管理機能", () => {
 
     await user.click(updateButton);
 
-    expect(
-      screen.queryByText("テスト太郎")
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("テスト太郎")).not.toBeInTheDocument();
 
-    expect(
-      screen.getByText("テスト花子")
-    ).toBeInTheDocument();
+    expect(screen.getByText("テスト花子")).toBeInTheDocument();
   });
 
   test("予約を削除できる", async () => {
@@ -79,18 +77,12 @@ describe("予約管理機能", () => {
     const deleteButton = within(row!).getByRole("button", {
       name: "削除",
     });
-    const confirmSpy = vi
-      .spyOn(window, "confirm")
-      .mockReturnValue(true);
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
 
     await user.click(deleteButton);
 
     expect(confirmSpy).toHaveBeenCalled();
 
-    expect(
-      screen.queryByText("テスト太郎")
-    ).not.toBeInTheDocument();
-
+    expect(screen.queryByText("テスト太郎")).not.toBeInTheDocument();
   });
-
 });

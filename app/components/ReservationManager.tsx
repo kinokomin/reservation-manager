@@ -207,48 +207,64 @@ export default function ReservationManager() {
   }
 
   return (
-    <div>
+    <div className="min-w-xs">
       {loadStatus === "failed" && (
-        <p role="alert">
+        <p role="alert" className="text-sm text-red-700">
           保存済みデータの読み込みに失敗しました。元のデータを保護するため、自動保存を停止しています。
         </p>
       )}
+      <h2 className="text-2xl py-4 font-bold">新規予約</h2>
       <ReservationForm onAdd={handleAdd} />
-      <h2>予約絞り込み</h2>
-      <label htmlFor="reservation-status-filter">ステータス</label>
-      <select
-        id="reservation-status-filter"
-        value={statusFilter}
-        onChange={(e) => {
-          if (
-            e.target.value === "受付中" ||
-            e.target.value === "確定" ||
-            e.target.value === "キャンセル" ||
-            e.target.value === "all"
-          )
-            setStatusFilter(e.target.value);
-        }}
-      >
-        <option value="all">すべて</option>
-        <option value="受付中">受付中</option>
-        <option value="確定">確定</option>
-        <option value="キャンセル">キャンセル</option>
-      </select>
-      <label htmlFor="reservation-date-filter">日付</label>
-      <input
-        type="date"
-        id="reservation-date-filter"
-        value={dateFilter}
-        onChange={(e) => {
-          if (e.target.value.match(/^\d+-\d+-\d+$/) || e.target.value === "") {
-            setDateFilter(e.target.value);
-          }
-        }}
-      />
-      <button type="button" onClick={resetFilter}>
-        絞り込みリセット
-      </button>
-      <h2>予約一覧</h2>
+      <h2 className="text-2xl py-4 font-bold">予約フィルター</h2>
+      <div className="flex flex-row gap-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="reservation-status-filter">ステータス</label>
+          <select
+            id="reservation-status-filter"
+            className="rounded-lg border border-slate-200 p-2"
+            value={statusFilter}
+            onChange={(e) => {
+              if (
+                e.target.value === "受付中" ||
+                e.target.value === "確定" ||
+                e.target.value === "キャンセル" ||
+                e.target.value === "all"
+              )
+                setStatusFilter(e.target.value);
+            }}
+          >
+            <option value="all">すべて</option>
+            <option value="受付中">受付中</option>
+            <option value="確定">確定</option>
+            <option value="キャンセル">キャンセル</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="reservation-date-filter">日付</label>
+          <input
+            type="date"
+            id="reservation-date-filter"
+            className="rounded-lg border border-slate-200 p-2"
+            value={dateFilter}
+            onChange={(e) => {
+              if (
+                e.target.value.match(/^\d+-\d+-\d+$/) ||
+                e.target.value === ""
+              ) {
+                setDateFilter(e.target.value);
+              }
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          className="rounded-lg border border-slate-200 m-4 px-4"
+          onClick={resetFilter}
+        >
+          リセット
+        </button>
+      </div>
+      <h2 className="text-2xl py-4 font-bold">予約一覧</h2>
       <ReservationList
         reservations={visibleReservations}
         onDelete={handleDelete}

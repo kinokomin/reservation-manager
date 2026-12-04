@@ -21,7 +21,10 @@ export default function ReservationList({
       ) : (
         <ul>
           {reservations.map((item) => (
-            <li key={item.id}>
+            <li
+              key={item.id}
+              className="rounded-lg border border-slate-200 bg-white p-4 md:px-8 shadow-sm"
+            >
               <ReservationItem
                 reservation={item}
                 onDelete={onDelete}

@@ -82,62 +82,114 @@ export default function ReservationEditForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="edit-name-text">氏名:</label>
-      <input
-        id="edit-name-text"
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        aria-invalid={nameError !== ""}
-        aria-describedby={nameError ? "edit-name-error" : undefined}
-      />
-      {nameError && <p id="edit-name-error" role="alert">{nameError}</p>}
-      <label htmlFor="edit-date-input">予約日:</label>
-      <input
-        id="edit-date-input"
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-        aria-invalid={dateError !== ""}
-        aria-describedby={dateError ? "edit-date-error" : undefined}
-      />
-      {dateError && <p id="edit-date-error" role="alert">{dateError}</p>}
-      <label htmlFor="edit-time-input">予約時間:</label>
-      <input
-        id="edit-time-input"
-        type="time"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-        aria-invalid={timeError !== ""}
-        aria-describedby={timeError ? "edit-time-error" : undefined}
-      />
-      {timeError && <p id="edit-time-error" role="alert">{timeError}</p>}
-      <label htmlFor="edit-service-select">サービス:</label>
-      <select
-        id="edit-service-select"
-        value={service}
-        onChange={handleServiceChange}
-        aria-invalid={serviceError !== ""}
-        aria-describedby={serviceError ? "edit-service-error" : undefined}
-      >
-        <option value="">サービスを選択してください</option>
-        <option value="カット">カット</option>
-        <option value="カラー">カラー</option>
-        <option value="パーマ">パーマ</option>
-        <option value="トリートメント">トリートメント</option>
-      </select>
-      {serviceError && <p id="edit-service-error" role="alert">{serviceError}</p>}
-      <label htmlFor="edit-note-text">備考:</label>
-      <textarea
-        id="edit-note-text"
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-      />
-      <button type="submit">変更</button>
-      <button type="button" onClick={onCancel}>
-        キャンセル
-      </button>
+    <form
+      className="grid grid-cols-1 gap-4 md:grid-cols-2 py-4"
+      onSubmit={handleSubmit}
+    >
+      <div className="flex flex-col gap-1">
+        <label htmlFor="edit-name-text" className="font-medium text-slate-700">
+          氏名:
+        </label>
+        <input
+          id="edit-name-text"
+          type="text"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          aria-invalid={nameError !== ""}
+          aria-describedby={nameError ? "edit-name-error" : undefined}
+        />
+        {nameError && (
+          <p id="edit-name-error" role="alert" className="text-sm text-red-700">
+            {nameError}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="edit-date-input">予約日:</label>
+        <input
+          id="edit-date-input"
+          type="date"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          aria-invalid={dateError !== ""}
+          aria-describedby={dateError ? "edit-date-error" : undefined}
+        />
+        {dateError && (
+          <p id="edit-date-error" role="alert" className="text-sm text-red-700">
+            {dateError}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="edit-time-input">予約時間:</label>
+        <input
+          id="edit-time-input"
+          className=" w-full rounded-lg border border-slate-300 px-3 py-2"
+          type="time"
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+          aria-invalid={timeError !== ""}
+          aria-describedby={timeError ? "edit-time-error" : undefined}
+        />
+        {timeError && (
+          <p id="edit-time-error" role="alert" className="text-sm text-red-700">
+            {timeError}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="edit-service-select">サービス:</label>
+        <select
+          id="edit-service-select"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2.5"
+          value={service}
+          onChange={handleServiceChange}
+          aria-invalid={serviceError !== ""}
+          aria-describedby={serviceError ? "edit-service-error" : undefined}
+        >
+          <option value="">サービスを選択してください</option>
+          <option value="カット">カット</option>
+          <option value="カラー">カラー</option>
+          <option value="パーマ">パーマ</option>
+          <option value="トリートメント">トリートメント</option>
+        </select>
+        {serviceError && (
+          <p
+            id="edit-service-error"
+            role="alert"
+            className="text-sm text-red-700"
+          >
+            {serviceError}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1 md:col-span-2">
+        <label htmlFor="edit-note-text">備考:</label>
+        <textarea
+          id="edit-note-text"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
+      <div className="flex flex-row"></div>
+      <div className="flex flex-row gap-2 justify-end">
+        <button
+          type="submit"
+          className=" rounded-lg border border-slate-300 p-2"
+        >
+          変更
+        </button>
+        <button
+          type="button"
+          className=" rounded-lg border border-slate-300 p-2"
+          onClick={onCancel}
+        >
+          キャンセル
+        </button>
+      </div>
     </form>
   );
 }

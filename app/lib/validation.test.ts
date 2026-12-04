@@ -33,10 +33,10 @@ describe("予約フォームのバリデーション", () => {
       service: "カット",
     });
     expect(result).toStrictEqual({
-      "date": "",
-      "name": "",
-      "service": "",
-      "time": "",
+      date: "",
+      name: "",
+      service: "",
+      time: "",
     });
   });
 });
@@ -53,7 +53,7 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -65,7 +65,7 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -77,7 +77,7 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -89,7 +89,7 @@ describe("年と日付のバリデーション", () => {
         date: "",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -101,7 +101,7 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -113,7 +113,7 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -125,15 +125,17 @@ describe("年と日付のバリデーション", () => {
         date: "予約日が未入力または設定に誤りがあります。",
         time: "",
         service: "",
-      }
+      },
     },
   ];
   test.each(testCases)(
     `$date の値による成否判定`,
     ({ name, date, time, service, expected }: TestCase) => {
-      expect(validateReservationInput({ name, date, time, service }))
-        .toEqual(expected);
-    });
+      expect(validateReservationInput({ name, date, time, service })).toEqual(
+        expected,
+      );
+    },
+  );
 });
 
 describe("時間のバリデーション", () => {
@@ -148,7 +150,7 @@ describe("時間のバリデーション", () => {
         date: "",
         time: "予約時間が未入力または設定に誤りがあります。",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -160,7 +162,7 @@ describe("時間のバリデーション", () => {
         date: "",
         time: "予約時間が未入力または設定に誤りがあります。",
         service: "",
-      }
+      },
     },
     {
       name: "テスト太郎",
@@ -172,15 +174,15 @@ describe("時間のバリデーション", () => {
         date: "",
         time: "",
         service: "",
-      }
+      },
     },
   ];
   test.each(testCases)(
     `$time の値による成否判定`,
     ({ name, date, time, service, expected }: TestCase) => {
-      expect(validateReservationInput({ name, date, time, service }))
-        .toEqual(expected);
-    });
+      expect(validateReservationInput({ name, date, time, service })).toEqual(
+        expected,
+      );
+    },
+  );
 });
-
-
