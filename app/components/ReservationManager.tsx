@@ -11,6 +11,7 @@ import type {
 import ReservationList from "./ReservationList";
 import ReservationForm from "./ReservationForm";
 import ReservationEditForm from "./ReservationEditForm";
+import { H2, ROUNDED_BORDER } from "../constants/style";
 
 type LoadStatus = "loading" | "success" | "failed";
 
@@ -42,6 +43,38 @@ const initialData: Reservation[] = [
 ];
 const STORAGE_KEY = "reservation-manager";
 
+function isReservation(parsed: unknown): parsed is Reservation {
+  if (parsed !== null && typeof parsed === "object") {
+    return (
+      "id" in parsed &&
+      typeof parsed.id === "string" &&
+      "name" in parsed &&
+      typeof parsed.name === "string" &&
+      "date" in parsed &&
+      typeof parsed.date === "string" &&
+      /^\d+-\d+-\d+$/.test(parsed.date) &&
+      "time" in parsed &&
+      typeof parsed.time === "string" &&
+      /^\d+:\d+$/.test(parsed.time) &&
+      "service" in parsed &&
+      typeof parsed.service === "string" &&
+      (parsed.service === "カット" ||
+        parsed.service === "カラー" ||
+        parsed.service === "パーマ" ||
+        parsed.service === "トリートメント") &&
+      "status" in parsed &&
+      typeof parsed.status === "string" &&
+      (parsed.status === "受付中" ||
+        parsed.status === "確定" ||
+        parsed.status === "キャンセル") &&
+      (!("note" in parsed) ||
+        typeof parsed.note === "string" ||
+        typeof parsed.note === "undefined")
+    );
+  }
+  return false;
+}
+
 export default function ReservationManager() {
   const [reservation, setReservation] = useState<Reservation[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -60,9 +93,10 @@ export default function ReservationManager() {
         : dateFilter === ""
           ? reservation.filter((item) => item.status === statusFilter)
           : reservation.filter(
-              (item) =>
-                item.date === dateFilter && item.status === statusFilter,
-            );
+            (item) =>
+              item.date === dateFilter && item.status === statusFilter,
+          );
+
 
   useEffect(() => {
     try {
@@ -87,6 +121,7 @@ export default function ReservationManager() {
     } catch (error) {
       setReservation(initialData);
       setLoadStatus("failed");
+      console.log(error);
     }
   }, []);
 
@@ -100,37 +135,6 @@ export default function ReservationManager() {
     }
   }, [loadStatus, reservation]);
 
-  function isReservation(parsed: unknown): parsed is Reservation {
-    if (parsed !== null && typeof parsed === "object") {
-      return (
-        "id" in parsed &&
-        typeof parsed.id === "string" &&
-        "name" in parsed &&
-        typeof parsed.name === "string" &&
-        "date" in parsed &&
-        typeof parsed.date === "string" &&
-        /^\d+-\d+-\d+$/.test(parsed.date) &&
-        "time" in parsed &&
-        typeof parsed.time === "string" &&
-        /^\d+:\d+$/.test(parsed.time) &&
-        "service" in parsed &&
-        typeof parsed.service === "string" &&
-        (parsed.service === "カット" ||
-          parsed.service === "カラー" ||
-          parsed.service === "パーマ" ||
-          parsed.service === "トリートメント") &&
-        "status" in parsed &&
-        typeof parsed.status === "string" &&
-        (parsed.status === "受付中" ||
-          parsed.status === "確定" ||
-          parsed.status === "キャンセル") &&
-        (!("note" in parsed) ||
-          typeof parsed.note === "string" ||
-          typeof parsed.note === "undefined")
-      );
-    }
-    return false;
-  }
 
   function handleAdd(
     name: string,
@@ -159,7 +163,7 @@ export default function ReservationManager() {
   }
   function handleEdit(id: string) {
     const found = reservation.find((item) => item.id === id);
-    found ? setEditingId(found.id) : setEditingId(null);
+    setEditingId(found ? found.id : null);
   }
   function handleSave(
     name: string,
@@ -173,13 +177,13 @@ export default function ReservationManager() {
         prev.map((item) =>
           item.id === editingReservation.id
             ? {
-                ...item,
-                name: name,
-                date: date,
-                time: time,
-                service: service,
-                note: note,
-              }
+              ...item,
+              name: name,
+              date: date,
+              time: time,
+              service: service,
+              note: note,
+            }
             : item,
         ),
       );
@@ -194,9 +198,9 @@ export default function ReservationManager() {
       prev.map((item) =>
         item.id === id
           ? {
-              ...item,
-              status: status,
-            }
+            ...item,
+            status: status,
+          }
           : item,
       ),
     );
@@ -209,46 +213,65 @@ export default function ReservationManager() {
   return (
     <div>
       {loadStatus === "failed" && (
-        <p role="alert">
+        <p role="alert" className="text-sm text-red-700">
           保存済みデータの読み込みに失敗しました。元のデータを保護するため、自動保存を停止しています。
         </p>
       )}
+      <h2 className={H2}>新規予約</h2>
       <ReservationForm onAdd={handleAdd} />
-      <h2>予約絞り込み</h2>
-      <label htmlFor="reservation-status-filter">ステータス</label>
-      <select
-        id="reservation-status-filter"
-        value={statusFilter}
-        onChange={(e) => {
-          if (
-            e.target.value === "受付中" ||
-            e.target.value === "確定" ||
-            e.target.value === "キャンセル" ||
-            e.target.value === "all"
-          )
-            setStatusFilter(e.target.value);
-        }}
-      >
-        <option value="all">すべて</option>
-        <option value="受付中">受付中</option>
-        <option value="確定">確定</option>
-        <option value="キャンセル">キャンセル</option>
-      </select>
-      <label htmlFor="reservation-date-filter">日付</label>
-      <input
-        type="date"
-        id="reservation-date-filter"
-        value={dateFilter}
-        onChange={(e) => {
-          if (e.target.value.match(/^\d+-\d+-\d+$/) || e.target.value === "") {
-            setDateFilter(e.target.value);
-          }
-        }}
-      />
-      <button type="button" onClick={resetFilter}>
-        絞り込みリセット
-      </button>
-      <h2>予約一覧</h2>
+      <h2 className={H2}>予約フィルター</h2>
+      <div className="flex flex-col md:flex-row md:items-end w-full md:w-auto whitespace-nowrap gap-4">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="reservation-status-filter">ステータス</label>
+          <select
+            id="reservation-status-filter"
+            className={`${ROUNDED_BORDER} h-10 p-2`}
+            value={statusFilter}
+            onChange={(e) => {
+              if (
+                e.target.value === "受付中" ||
+                e.target.value === "確定" ||
+                e.target.value === "キャンセル" ||
+                e.target.value === "all"
+              )
+                setStatusFilter(e.target.value);
+            }}
+          >
+            <option value="all">すべて</option>
+            <option value="受付中">受付中</option>
+            <option value="確定">確定</option>
+            <option value="キャンセル">キャンセル</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="reservation-date-filter">日付</label>
+          <input
+            type="date"
+            id="reservation-date-filter"
+            className={`${ROUNDED_BORDER} h-10 p-2`}
+            value={dateFilter}
+            onChange={(e) => {
+              if (
+                e.target.value.match(/^\d+-\d+-\d+$/) ||
+                e.target.value === ""
+              ) {
+                setDateFilter(e.target.value);
+              }
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          className={`
+            ${ROUNDED_BORDER} h-10 px-4
+            hover:bg-slate-200 focus-visible:ring-offset-2
+          `}
+          onClick={resetFilter}
+        >
+          リセット
+        </button>
+      </div>
+      <h2 className={H2}>予約一覧</h2>
       <ReservationList
         reservations={visibleReservations}
         onDelete={handleDelete}

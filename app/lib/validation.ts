@@ -21,7 +21,7 @@ export default function validateReservationInput(
       return new Date(year, month, 0).getDate();
     }
     const result = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmedDate);
-    if (result){
+    if (result) {
       const year: number = Number(result[1]);
       const month: number = Number(result[2]);
       const date: number = Number(result[3]);
@@ -30,18 +30,18 @@ export default function validateReservationInput(
       if (month < 1 || month > 12) return false;
       if (date < 1 || date > lastDay) return false;
       return true;
-    }else{
+    } else {
       return false;
     }
   }
   function isValidTimeString(trimmedTime: string): boolean {
     const result = /^(\d{2}):(\d{2})$/.exec(trimmedTime);
-    if(result){
+    if (result) {
       const hour: number = Number(result[1]);
       const minute: number = Number(result[2]);
       if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;
       return true;
-    }else{
+    } else {
       return false;
     }
   }
