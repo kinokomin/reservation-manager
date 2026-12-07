@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { DateString, TimeString, ServiceType } from "../types/reservation";
 import validateReservationInput from "../lib/validation";
+import { INPUT_FORM } from "../constants/style";
 
 type ReservationFormProp = {
   onAdd: (
@@ -87,7 +88,7 @@ export default function ReservationForm({ onAdd }: ReservationFormProp) {
         </label>
         <input
           id="name-text"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          className={`${INPUT_FORM}`}
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -104,7 +105,7 @@ export default function ReservationForm({ onAdd }: ReservationFormProp) {
         <label htmlFor="date-input">予約日:</label>
         <input
           id="date-input"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          className={`${INPUT_FORM}`}
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
@@ -121,7 +122,7 @@ export default function ReservationForm({ onAdd }: ReservationFormProp) {
         <label htmlFor="time-input">予約時間:</label>
         <input
           id="time-input"
-          className=" w-full rounded-lg border border-slate-300 px-3 py-2"
+          className={`${INPUT_FORM}`}
           type="time"
           value={time}
           onChange={(e) => setTime(e.target.value)}
@@ -138,7 +139,7 @@ export default function ReservationForm({ onAdd }: ReservationFormProp) {
         <label htmlFor="service-select">サービス:</label>
         <select
           id="service-select"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2.5"
+          className={`${INPUT_FORM}`}
           value={service}
           onChange={handleServiceChange}
           aria-invalid={serviceError !== ""}
@@ -160,14 +161,19 @@ export default function ReservationForm({ onAdd }: ReservationFormProp) {
         <label htmlFor="note-text">備考:</label>
         <textarea
           id="note-text"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2"
+          className={`${INPUT_FORM}`}
           value={note}
           onChange={(e) => setNote(e.target.value)}
         />
       </div>
       <button
         type="submit"
-        className="w-full md:col-span-2 justify-center rounded-lg bg-blue-600 text-slate-50 px-3 py-2.5"
+        className="
+          rounded-lg w-full md:col-span-2 justify-center
+          bg-blue-600 text-slate-50 px-3 py-2.5
+          hover:bg-blue-700 hover:shadow-md 
+          focus-visible:outline-2 focus-visible:outline-offset-2
+        "
       >
         登録
       </button>

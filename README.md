@@ -33,6 +33,7 @@ https://reservation-manager-chi.vercel.app/
 - Next.js
 - React
 - TypeScript
+- Tailwind CSS
 - Vitest
 - React Testing Library
 - localStorage
@@ -81,14 +82,14 @@ npm run build
 
 ## 技術的な工夫
 
-### (1) State管理とコンポーネント設計
+### State管理とコンポーネント設計
 
 - 予約データのStateは ReservationManager で一元管理
 - 子コンポーネントにはPropsでデータと操作関数を渡す設計
 - 変更項目のフォームは入力途中の値のみをState管理する
   - 二重管理によるデータの不整合を防ぐ
 
-### (2) データの永続化と保護
+### データの永続化と保護
 
 - localStorageの使用
   - 予約データを保存・復元する仕組みを実装
@@ -97,7 +98,7 @@ npm run build
 - 保存データの読み込み状態を loading | success | failed で管理
   - 読み込み失敗時に自動保存を停止して既存データの意図しない上書きを防止
 
-### (3) 入力バリデーション共通化
+### 入力バリデーション共通化
 
 - 新規登録と編集で共通のバリデーション関数を使用
   - 入力条件やエラーメッセージの一貫性をもたせる
@@ -107,13 +108,16 @@ npm run build
 - aria-invalid・aria-describedby を使用
   - 入力エラーを支援技術に伝達できる
 
-### (4) 自動テストの導入
+### 自動テストの導入
 
 - VitestとReact Testing Libraryを導入
   - バリデーションの単体テストと予約の追加・編集・削除の操作テストを実装
 - test.each() の使用
   - 複数の日時パターンを効率的に検証可能とした
 - 機能変更時に既存機能の回帰テストが実行可能
+
+### レスポンシブデザイン対応
+- 画面サイズに合わせたレイアウト表示
 
 ## 制約事項・今後の改善
 

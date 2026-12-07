@@ -1,4 +1,5 @@
 import type { Reservation, ReservationStatus } from "../types/reservation";
+import { ROUNDED_BORDER } from "../constants/style";
 
 type ReservationItemProps = {
   reservation: Reservation;
@@ -42,7 +43,7 @@ export default function ReservationItem({
           </label>
           <select
             id={statusSelectId}
-            className="rounded-lg border border-slate-200 p-2"
+            className={`${ROUNDED_BORDER} p-2`}
             value={reservation.status}
             onChange={(e) => {
               if (
@@ -62,14 +63,20 @@ export default function ReservationItem({
         <div className="flex flex-row flex-wrap gap-2 ml-auto">
           <button
             type="button"
-            className="rounded-lg bg-blue-50 text-blue-800 px-4 py-2"
+            className="
+              rounded-lg bg-blue-50 text-blue-800 px-4 py-2
+              hover:bg-blue-100
+            "
             onClick={() => onEdit(reservation.id)}
           >
             編集
           </button>
           <button
             type="button"
-            className="rounded-lg bg-red-50 text-red-800 px-4 py-2"
+            className="
+              rounded-lg bg-red-50 text-red-800 px-4 py-2
+              hover:bg-red-100
+            "
             onClick={() =>
               window.confirm(
                 `${reservation.name}さんの予約を削除してもよろしいですか？`,
